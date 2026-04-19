@@ -1,4 +1,4 @@
-import express from "express";
+import express, { Request, Response, NextFunction } from "express";
 
 import { EXPRESS_SERVER_PORT } from "./config";
 import connectMongo from "./db";
@@ -7,6 +7,7 @@ import { JWTData } from "./types/jwt";
 //Routes
 import authRoute from "./routes/auth";
 import todoRoute from "./routes/todo";
+import { AppError } from "./utils/error";
 
 const app = express();
 
@@ -28,6 +29,14 @@ app.get("/ping", (req, res) => {
 
 app.use("/api/v1/auth", authRoute);
 app.use("/api/v1/todo", todoRoute);
+
+app.use((error: Error, req: Request, res: Response, next: NextFunction) => {
+  if (error instanceof AppError) {
+    return res.status(error.statusCode).json({ name: error.name, message: error.message });
+  }
+
+  return res.status(500).json({ message: "Oops! Something went wrong in our side! Please try again!" });
+});
 
 app.listen(EXPRESS_SERVER_PORT, () => {
   console.log("Server running on port: ", EXPRESS_SERVER_PORT);
