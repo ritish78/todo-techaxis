@@ -4,6 +4,7 @@ import { EXPRESS_SERVER_PORT } from "./config";
 import connectMongo from "./db";
 import { JWTData } from "./types/jwt";
 import cookies from "cookie-parser";
+import cors from "cors";
 
 //Routes
 import authRoute from "./routes/auth";
@@ -14,6 +15,14 @@ const app = express();
 
 app.use(express.json());
 app.use(cookies());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+    methods: ["GET", "POST"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 
 connectMongo();
 

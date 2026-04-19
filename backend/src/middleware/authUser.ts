@@ -1,6 +1,6 @@
+import jwt from "jsonwebtoken";
 import { Request, Response, NextFunction } from "express";
 import { AuthError } from "src/utils/error";
-import jwt from "jsonwebtoken";
 import { JWT_ACCESS } from "src/config";
 import { JWTData } from "src/types/jwt";
 
