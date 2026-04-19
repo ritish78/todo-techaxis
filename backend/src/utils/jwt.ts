@@ -4,14 +4,14 @@ import { JWT_ACCESS, JWT_REFRESH, NODE_ENV } from "src/config";
 
 /**
  * @param userId        string
- * @param fullName      string
+ * @param email      string
  * @returns
  */
-const generateAccessToken = (userId: string, fullName: string) => {
+const generateAccessToken = (userId: string, email: string) => {
   const payload = {
     user: {
       id: userId,
-      fullName,
+      email,
     },
   };
   return jwt.sign(payload, JWT_ACCESS, { expiresIn: "15m" });
@@ -19,14 +19,14 @@ const generateAccessToken = (userId: string, fullName: string) => {
 
 /**
  * @param userId        string
- * @param fullName      string
+ * @param email      string
  * @returns
  */
-const generateRefreshToken = (userId: string, fullName: string) => {
+const generateRefreshToken = (userId: string, email: string) => {
   const payload = {
     user: {
       id: userId,
-      fullName,
+      email,
     },
   };
 
@@ -35,12 +35,12 @@ const generateRefreshToken = (userId: string, fullName: string) => {
 
 /**
  * @param userId        string
- * @param fullName      string
+ * @param email         string
  * @returns
  */
-export const generateJWT = (res: Response, userId: string, fullName: string) => {
-  const accessToken = generateAccessToken(userId, fullName);
-  const refreshToken = generateRefreshToken(userId, fullName);
+export const generateJWT = (res: Response, userId: string, email: string) => {
+  const accessToken = generateAccessToken(userId, email);
+  const refreshToken = generateRefreshToken(userId, email);
 
   res.cookie("accessToken", accessToken, {
     httpOnly: true,

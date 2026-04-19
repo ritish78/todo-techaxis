@@ -3,6 +3,7 @@ import express, { Request, Response, NextFunction } from "express";
 import { EXPRESS_SERVER_PORT } from "./config";
 import connectMongo from "./db";
 import { JWTData } from "./types/jwt";
+import cookies from "cookie-parser";
 
 //Routes
 import authRoute from "./routes/auth";
@@ -12,6 +13,7 @@ import { AppError } from "./utils/error";
 const app = express();
 
 app.use(express.json());
+app.use(cookies());
 
 connectMongo();
 

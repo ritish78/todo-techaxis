@@ -39,4 +39,4 @@ const TodoSchema = new mongoose.Schema<ITodo>(
   { timestamps: true },
 );
 
-export const User = mongoose.model<ITodo>("Todo", TodoSchema);
+export const Todo = mongoose.model<ITodo>("Todo", TodoSchema);
