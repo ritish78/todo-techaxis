@@ -2,7 +2,7 @@ import { Router, Request, Response } from "express";
 import { authUser } from "src/middleware/authUser";
 import { validateRequest } from "src/middleware/validateRequest";
 import { todoSchema } from "src/controller/todoSchema";
-import { createTodo, getAllTodoOfUser } from "src/controller/todo";
+import { createTodo, getAllTodoOfUser, getTodoById } from "src/controller/todo";
 
 const router = Router();
 
@@ -30,6 +30,18 @@ router.route("/").get(authUser, async (req: Request, res: Response) => {
   const listOfTodos = await getAllTodoOfUser(userId, limit, skip);
 
   res.status(200).json({ todos: listOfTodos });
+});
+
+/**
+ * @route   GET     /api/v1/todo/:todoId
+ */
+router.route("/:todoId").get(authUser, async (req: Request, res: Response) => {
+  const todoId = req.params.todoId as string;
+  const userId = req.user?.user.id as string;
+
+  const todo = await getTodoById(todoId, userId);
+
+  return res.status(200).json({ todo });
 });
 
 export default router;
