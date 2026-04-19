@@ -12,7 +12,6 @@ export const loginSchema = z.object({
 export const registerSchema = z.object({
   body: z
     .object({
-      fullName: z.string().min(1, { message: "Please enter your full name!" }),
       email: z.email("Please enter your correct email address!"),
       password: z.string().min(8, { message: "Please enter password of length 8 or more!" }),
       confirmPassword: z.string().min(8, { message: "Please enter password of length 8 or more!" }),

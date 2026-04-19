@@ -7,6 +7,9 @@ dotenv.config();
 const environmentVariableSchema = z.object({
   EXPRESS_SERVER_PORT: z.string().trim().min(1),
   MONGODB_CONNECTION_STRING: z.string().trim().min(1),
+  JWT_ACCESS: z.string().trim().min(1),
+  JWT_REFRESH: z.string().trim().min(1),
+  NODE_DEV: z.enum(["development", "production", "test"]).default("development"),
 });
 
 try {
@@ -23,4 +26,5 @@ declare global {
   }
 }
 
-export const { EXPRESS_SERVER_PORT, MONGODB_CONNECTION_STRING } = process.env;
+export const { EXPRESS_SERVER_PORT, MONGODB_CONNECTION_STRING, JWT_ACCESS, JWT_REFRESH, NODE_ENV } =
+  process.env;

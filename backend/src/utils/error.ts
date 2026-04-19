@@ -22,3 +22,9 @@ export class BadRequestError extends AppError {
     super("Bad Request Error", message, 400);
   }
 }
+
+export class AuthError extends AppError {
+  constructor(message: string, statusCode: number) {
+    super("Auth Errir", message, statusCode);
+  }
+}
