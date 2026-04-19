@@ -8,7 +8,7 @@ import { authUser } from "src/middleware/authUser";
 const router = Router();
 
 /**
- * @route
+ * @route   /api/v1/auth/login
  * @params  email               string
  * @params  password            string
  */
@@ -21,7 +21,7 @@ router.post("/login", validateRequest(loginSchema), async (req: Request, res: Re
 });
 
 /**
- * @route
+ * @route   /api/v1/auth/register
  * @params email              string
  * @params password           string
  * @params confirmPassword    string
@@ -35,7 +35,7 @@ router.route("/register").post(validateRequest(registerSchema), async (req: Requ
 });
 
 /**
- * @route
+ * @route   /api/v1/auth/logout
  */
 router.route("/logout").post(authUser, async (req: Request, res: Response) => {
   await logoutUser(res);
